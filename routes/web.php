@@ -15,10 +15,6 @@ use App\Http\Controllers\HomeController;
 
 // Public
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/listings', [ListingController::class, 'index'])->name('listings.index');
-Route::get('/listings/{slug}', [ListingController::class, 'show'])->name('listings.show');
-Route::get('/category/{slug}', [ListingController::class, 'byCategory'])->name('listings.category');
-Route::get('/search', [ListingController::class, 'search'])->name('listings.search');
 
 // Auth
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -27,13 +23,21 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Seller: Listings
-Route::get('/my-listings', [ListingController::class, 'myListings'])->name('listings.mine');
+// Listings — STATIC routes MUST come before {slug} wildcard
+Route::get('/listings', [ListingController::class, 'index'])->name('listings.index');
 Route::get('/listings/create', [ListingController::class, 'create'])->name('listings.create');
 Route::post('/listings', [ListingController::class, 'store'])->name('listings.store');
+Route::get('/my-listings', [ListingController::class, 'myListings'])->name('listings.mine');
+Route::get('/search', [ListingController::class, 'search'])->name('listings.search');
+
+// Listings — dynamic routes AFTER static ones
 Route::get('/listings/{id}/edit', [ListingController::class, 'edit'])->name('listings.edit');
 Route::put('/listings/{id}', [ListingController::class, 'update'])->name('listings.update');
 Route::delete('/listings/{id}', [ListingController::class, 'destroy'])->name('listings.destroy');
+Route::get('/listings/{slug}', [ListingController::class, 'show'])->name('listings.show');
+
+// Category
+Route::get('/category/{slug}', [ListingController::class, 'byCategory'])->name('listings.category');
 
 // Messaging
 Route::get('/inbox', [MessageController::class, 'inbox'])->name('messages.inbox');
@@ -42,10 +46,10 @@ Route::post('/messages', [MessageController::class, 'send'])->name('messages.sen
 Route::get('/messages/unread-count', [MessageController::class, 'unreadCount'])->name('messages.unread');
 
 // Bidding
+Route::get('/my-bids', [BidController::class, 'myBids'])->name('bids.mine');
 Route::post('/listings/{id}/bid', [BidController::class, 'placeBid'])->name('bids.place');
 Route::get('/listings/{id}/bids', [BidController::class, 'listBids'])->name('bids.list');
 Route::put('/bids/{id}/respond', [BidController::class, 'respond'])->name('bids.respond');
-Route::get('/my-bids', [BidController::class, 'myBids'])->name('bids.mine');
 
 // Profile
 Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
@@ -59,13 +63,19 @@ Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admi
 
 // Admin
 Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
+// Admin Listings — static before dynamic
 Route::get('/admin/listings', [AdminListingController::class, 'index'])->name('admin.listings.index');
 Route::put('/admin/listings/{id}/approve', [AdminListingController::class, 'approve'])->name('admin.listings.approve');
 Route::put('/admin/listings/{id}/reject', [AdminListingController::class, 'reject'])->name('admin.listings.reject');
 Route::delete('/admin/listings/{id}', [AdminListingController::class, 'destroy'])->name('admin.listings.destroy');
+
+// Admin Users
 Route::get('/admin/users', [AdminUserController::class, 'index'])->name('admin.users.index');
 Route::put('/admin/users/{id}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle');
 Route::put('/admin/users/{id}/change-role', [AdminUserController::class, 'changeRole'])->name('admin.users.role');
+
+// Admin Categories
 Route::get('/admin/categories', [AdminCategoryController::class, 'index'])->name('admin.categories.index');
 Route::get('/admin/categories/create', [AdminCategoryController::class, 'create'])->name('admin.categories.create');
 Route::post('/admin/categories', [AdminCategoryController::class, 'store'])->name('admin.categories.store');

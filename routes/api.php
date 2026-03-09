@@ -12,10 +12,3 @@ Route::get('/listings', [ApiListingController::class, 'index']);
 Route::get('/listings/{slug}', [ApiListingController::class, 'show']);
 Route::get('/categories', [ApiCategoryController::class, 'index']);
 Route::get('/categories/{slug}/listings', [ApiCategoryController::class, 'listings']);
-
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/auth/logout', [ApiAuthController::class, 'logout']);
-    Route::post('/listings', [ApiListingController::class, 'store']);
-    Route::put('/listings/{id}', [ApiListingController::class, 'update']);
-    Route::delete('/listings/{id}', [ApiListingController::class, 'destroy']);
-});

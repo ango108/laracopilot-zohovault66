@@ -13,37 +13,34 @@ class ApiAuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
+            'name'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users',
             'password' => 'required|min:6',
-            'role' => 'required|in:buyer,seller',
+            'role'     => 'required|in:buyer,seller',
         ]);
 
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
+            'name'     => $request->name,
+            'email'    => $request->email,
             'password' => Hash::make($request->password),
-            'role' => $request->role,
+            'role'     => $request->role,
         ]);
 
-        return response()->json(['user' => $user, 'token' => $user->createToken('api')->plainTextToken], 201);
+        return response()->json(['user' => $user, 'message' => 'Registered successfully.'], 201);
     }
 
     public function login(Request $request)
     {
-        $request->validate(['email' => 'required|email', 'password' => 'required']);
+        $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
 
         if (!Auth::attempt($request->only('email', 'password'))) {
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
 
         $user = Auth::user();
-        return response()->json(['user' => $user, 'token' => $user->createToken('api')->plainTextToken]);
-    }
-
-    public function logout(Request $request)
-    {
-        $request->user()->currentAccessToken()->delete();
-        return response()->json(['message' => 'Logged out successfully']);
+        return response()->json(['user' => $user, 'message' => 'Login successful.']);
     }
 }
