@@ -8,12 +8,15 @@ use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         User::updateOrCreate(['email' => 'admin@nepalestate.com'], [
-            'name' => 'Admin User', 'email' => 'admin@nepalestate.com',
-            'password' => Hash::make('admin123'), 'role' => 'admin',
-            'phone' => '9800000001', 'is_active' => true,
+            'name' => 'Admin User',
+            'email' => 'admin@nepalestate.com',
+            'password' => Hash::make('admin123'),
+            'role' => 'admin',
+            'phone' => '9800000001',
+            'is_active' => true,
         ]);
 
         $sellers = [
@@ -23,7 +26,9 @@ class UserSeeder extends Seeder
         ];
         foreach ($sellers as $s) {
             User::updateOrCreate(['email' => $s['email']], array_merge($s, [
-                'password' => Hash::make('seller123'), 'role' => 'seller', 'is_active' => true,
+                'password' => Hash::make('seller123'),
+                'role' => 'seller',
+                'is_active' => true,
             ]));
         }
 
@@ -34,7 +39,9 @@ class UserSeeder extends Seeder
         ];
         foreach ($buyers as $b) {
             User::updateOrCreate(['email' => $b['email']], array_merge($b, [
-                'password' => Hash::make('buyer123'), 'role' => 'buyer', 'is_active' => true,
+                'password' => Hash::make('buyer123'),
+                'role' => 'buyer',
+                'is_active' => true,
             ]));
         }
     }

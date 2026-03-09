@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::create('listings', function (Blueprint $table) {
             $table->id();
@@ -34,11 +34,10 @@ return new class extends Migration
             $table->decimal('longitude', 10, 7)->nullable();
             $table->integer('views_count')->default(0);
             $table->timestamps();
-            $table->fullText(['title', 'description', 'location']);
         });
     }
 
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('listings');
     }

@@ -6,18 +6,28 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('phone')->nullable()->after('email');
-            $table->enum('role', ['buyer', 'seller', 'admin'])->default('buyer')->after('phone');
-            $table->string('avatar')->nullable()->after('role');
-            $table->text('bio')->nullable()->after('avatar');
-            $table->boolean('is_active')->default(true)->after('bio');
+            if (!Schema::hasColumn('users', 'phone')) {
+                $table->string('phone')->nullable()->after('email');
+            }
+            if (!Schema::hasColumn('users', 'role')) {
+                $table->enum('role', ['buyer', 'seller', 'admin'])->default('buyer')->after('phone');
+            }
+            if (!Schema::hasColumn('users', 'avatar')) {
+                $table->string('avatar')->nullable()->after('role');
+            }
+            if (!Schema::hasColumn('users', 'bio')) {
+                $table->text('bio')->nullable()->after('avatar');
+            }
+            if (!Schema::hasColumn('users', 'is_active')) {
+                $table->boolean('is_active')->default(true)->after('bio');
+            }
         });
     }
 
-    public function down()
+    public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn(['phone', 'role', 'avatar', 'bio', 'is_active']);
